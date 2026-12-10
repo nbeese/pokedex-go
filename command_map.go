@@ -1,0 +1,37 @@
+package main
+
+import (
+	"fmt"
+
+	"github.com/nbeese/pokedex-go/internal/pokeapi"
+)
+
+func apiCaller(url string, cfg *config) error {
+	page, err := pokeapi.GetAreaList(url)
+	if err != nil {
+		return err
+	}
+	cfg.next = page.Next
+	cfg.previous = page.Previous
+
+	for _, area := range page.Results {
+		fmt.Println(area.Name)
+	}
+	return nil
+}
+
+func commandMap(cfg *config) error {
+	if cfg.next == nil {
+		fmt.Println("This is the last page.")
+		return nil
+	}
+	return apiCaller(*cfg.next, cfg)
+}
+
+func commandMapB(cfg *config) error {
+	if cfg.previous == nil {
+		fmt.Println("This is the first page.")
+		return nil
+	}
+	return apiCaller(*cfg.previous, cfg)
+}

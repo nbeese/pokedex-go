@@ -15,6 +15,8 @@ type cliCommand struct {
 
 type config struct {
 	commands map[string]cliCommand
+	next     *string
+	previous *string
 }
 
 func getCommands() map[string]cliCommand {
@@ -28,6 +30,16 @@ func getCommands() map[string]cliCommand {
 			name:        "exit",
 			description: "Exit the Pokedex",
 			callback:    commandExit,
+		},
+		"map": {
+			name:        "map",
+			description: "Displays next locations of the Pokemon world",
+			callback:    commandMap,
+		},
+		"mapb": {
+			name:        "mapb",
+			description: "Displays previous locations of the Pokemon world",
+			callback:    commandMapB,
 		},
 	}
 }
