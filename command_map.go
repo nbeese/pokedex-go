@@ -7,7 +7,7 @@ import (
 )
 
 func apiCaller(url string, cfg *config) error {
-	page, err := pokeapi.GetAreaList(url)
+	page, err := pokeapi.GetAreaList(url, &cfg.cache)
 	if err != nil {
 		return err
 	}

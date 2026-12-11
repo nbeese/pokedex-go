@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
+	"github.com/nbeese/pokedex-go/internal/pokecache"
 )
 
 type cliCommand struct {
@@ -17,6 +19,7 @@ type config struct {
 	commands map[string]cliCommand
 	next     *string
 	previous *string
+	cache    pokecache.Cache
 }
 
 func getCommands() map[string]cliCommand {
