@@ -2,6 +2,7 @@ package pokecache
 
 import (
 	"testing"
+	"time"
 )
 
 func TestAdd(t *testing.T) {
@@ -15,7 +16,7 @@ func TestAdd(t *testing.T) {
 
 	for _, c := range cases {
 		t.Run(c.key, func(t *testing.T) {
-			cache := NewCache()
+			cache := NewCache(5 * time.Millisecond)
 			cache.Add(c.key, c.val)
 
 			got, ok := cache.Get(c.key)
@@ -33,7 +34,7 @@ func TestAdd(t *testing.T) {
 }
 
 func TestGetMissing(t *testing.T) {
-	cache := NewCache()
+	cache := NewCache(5 * time.Millisecond)
 
 	got, ok := cache.Get("not added")
 	if ok {
@@ -46,7 +47,7 @@ func TestGetMissing(t *testing.T) {
 }
 
 func TestAddReplaces(t *testing.T) {
-	cache := NewCache()
+	cache := NewCache(5 * time.Millisecond)
 	cache.Add("https://example.com/books/1", []byte(`{"title":"Dune"}`))
 	cache.Add("https://example.com/books/1", []byte(`{"title":"Emma"}`))
 
@@ -61,7 +62,7 @@ func TestAddReplaces(t *testing.T) {
 }
 
 func TestMultipleKeys(t *testing.T) {
-	cache := NewCache()
+	cache := NewCache(5 * time.Millisecond)
 	cases := []struct {
 		key string
 		val []byte
@@ -89,5 +90,28 @@ func TestMultipleKeys(t *testing.T) {
 				t.Errorf("expected %s, got %s", c.val, got)
 			}
 		})
+	}
+}
+
+func TestReaping(t *testing.T) {
+	cache := NewCache(5 * time.Millisecond)
+	cache.Add("https://example.com/books/1", []byte(`{"title":"Dune"}`))
+
+	got, ok := cache.Get("https://example.com/books/1")
+	if !ok {
+		t.Errorf("expected exist to be true, got %v", ok)
+	}
+	if string(got) != string(`{"title":"Dune"}`) {
+		t.Errorf("expected Dune, got %v", got)
+	}
+
+	time.Sleep(15 * time.Millisecond)
+
+	got, ok = cache.Get("https://example.com/books/1")
+	if ok {
+		t.Errorf("expected exist check to be false, got %v", ok)
+	}
+	if got != nil {
+		t.Errorf("expected nil, got %v", got)
 	}
 }
