@@ -7,8 +7,8 @@ import (
 	"net/http"
 )
 
-func GetAreaList(url string) (locationResponse, error) {
-	var locRes locationResponse
+func GetAreaList(url string) (LocationResponse, error) {
+	var locRes LocationResponse
 	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {
 		fmt.Println("Error requesting page")
