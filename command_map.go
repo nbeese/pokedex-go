@@ -20,7 +20,7 @@ func apiCaller(url string, cfg *config) error {
 	return nil
 }
 
-func commandMap(cfg *config) error {
+func commandMap(cfg *config, values ...string) error {
 	if cfg.next == nil {
 		fmt.Println("This is the last page.")
 		return nil
@@ -28,7 +28,7 @@ func commandMap(cfg *config) error {
 	return apiCaller(*cfg.next, cfg)
 }
 
-func commandMapB(cfg *config) error {
+func commandMapB(cfg *config, values ...string) error {
 	if cfg.previous == nil {
 		fmt.Println("This is the first page.")
 		return nil

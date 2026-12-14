@@ -6,10 +6,6 @@ import (
 	"github.com/nbeese/pokedex-go/internal/pokecache"
 )
 
-//import (
-//	"fmt"
-//	)
-
 func main() {
 	startPage := "https://pokeapi.co/api/v2/location-area/"
 	cfg := &config{
