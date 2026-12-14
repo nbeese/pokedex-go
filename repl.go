@@ -6,6 +6,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/nbeese/pokedex-go/internal/pokeapi"
 	"github.com/nbeese/pokedex-go/internal/pokecache"
 )
 
@@ -16,10 +17,11 @@ type cliCommand struct {
 }
 
 type config struct {
-	commands map[string]cliCommand
-	next     *string
-	previous *string
-	cache    pokecache.Cache
+	commands     map[string]cliCommand
+	usersPokedex map[string]pokeapi.Pokemon
+	next         *string
+	previous     *string
+	cache        pokecache.Cache
 }
 
 func getCommands() map[string]cliCommand {
@@ -48,6 +50,11 @@ func getCommands() map[string]cliCommand {
 			name:        "explore",
 			description: "Displays the names of all Pokemon found in that area",
 			callback:    commandExplore,
+		},
+		"catch": {
+			name:        "catch",
+			description: "Catch a Pokemon",
+			callback:    commandCatch,
 		},
 	}
 }
